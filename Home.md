@@ -2,6 +2,11 @@
 ### John Stephen Malamon, PhD
 ### January 18, 2024 
 
+# Table of contents
+* [Introduction](#Introduction)
+* [Overview](#Overview)
+* [Demonstration 1](#Demonstration-1)
+* [Getting-Started](#Getting-Started)
 ## Introduction
 
 The discrete information source of DNA, nucleotide sequences, can be adequately represented as a stochastic process similar to Claude Shannon’s language model (1948), where nucleotides [“A”,”C”,“G”,“T”] are analogous to the letters of a word and nucleotide sequence N-grams are analogous to the words of a sentence. The total number of N-gram sequences in a set is equal to $4^N$, where N is the order or the number of consecutive nucleotide sequences. For example, the second-order N-gram sequence set is:
@@ -15,18 +20,6 @@ This methodology relies on two additional hypotheses. $H_2$ requires that DNA N-
 A graphic illustration of this methodology and experimental design was provided in **Figure 1**, where continuous DNA segments ranging from 10 to 100kb in length were randomly selected from each of the five species’ (human, bat, elephant, koala, and dolphin) reference genomes to develop a training and validation sets, each consisting of 10Mb of continuous DNA sequence. The main goal of this experiment was to classify unknown sequence fragments based on established DNA N-gram frequency patterns. This experiment also examined the relationship between this model’s classification performance as a function of N-gram order and segment length. Therefore, second, third, fourth, and fifth order N-grams can be analyzed and compared. Specifically, unknown human DNA segments totaling 10Mb and ranging from 10 to 100kb were classified against each of the four mammals. The five sequence lengths tested were 10, 20, 40, 80, and 100kb. The number of validation tests was equal to the total sequence length (10Mb) divided by the segment length.  
 <br>
 ![](https://github.com/jmal0403/DNAnamer/blob/93ee48fb516ed043539216c84d39b74d49f06e32/vignettes/Figure_01.png)
-
-## Table of contents
-* [Introduction](#Introduction)
-* [Overview](#Overview)
-* [Demonstration 1](#Demonstration-1)
-
-## Demonstration 1 
-## Supervised Binary Classification
-In this demonstration, we will:
-  * Analyze 20MB of DNA sequence from the human and bat reference genomes.
-  * Calculate fifth-order N-grams 
-  * Classify unknown DNA sequence fragments 100kb in length from two species (human and bat). 
 
 ## Getting Started
 
@@ -50,6 +43,14 @@ remotes::install_git("https://github.com/jmal0403/DNAnamer", dependencies=TRUE, 
 library(DNAnamer)
 
 ```
+
+## Demonstration 1 
+## Supervised Binary Classification
+In this demonstration, we will:
+  * Analyze 20MB of DNA sequence from the human and bat reference genomes.
+  * Calculate fifth-order N-grams 
+  * Classify unknown DNA sequence fragments 100kb in length from two species (human and bat). 
+
 ### Download Reference Genomes from the NCBI's Genome Resource Database
 The Genome Resource Database can be found [here](https://www.ncbi.nlm.nih.gov/genome/browse/#!/overview/)
 To get started with the analysis, we need to download the reference genomes for both species.
@@ -69,6 +70,7 @@ bat.genome<-loadRefGenome("Miniopterus natalensis")
 sum(width(bat.genome))
 
 ```
+
 ### Set the experimental parameters
 ```
 # Total Sequence of 20Mb
@@ -82,6 +84,7 @@ segment.length = 100000
 
 # Number of Tests (N=200)
 no.tests<- total.seq/segment.length
+
 ```
 
 ### Randomly pull sequence data.frames from reference genomes
@@ -98,6 +101,7 @@ bat.seq.df <- getSequence("Miniopterus natalensis", bat.genome, total.seq, segme
 
 # Check the resulting data.frame
 dim(bat.seq.df)
+
 ```
 
 ### Calculate N-gram frequency tables and construct test-frequency matrices
@@ -107,6 +111,7 @@ human.df <- getFreqDF(human.seq.df, total.seq, segment.length, order, "H")
 
 # Calculate bat test-frequency matrices
 bat.df <- getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
+
 ```
 
 ### Run SVM (binary) classification
@@ -118,8 +123,9 @@ Namely, a radial kernel was selected with a cost of 3 and a sigma value of 0.2.
 # Join the human and bat test-frequency data.frames
 final.df <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
 
-# run SVM 
+# run SVM classification with sample hold-out validation
 runSVM(final.df)
+
 ```
 
 
