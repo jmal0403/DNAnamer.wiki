@@ -20,7 +20,6 @@ A graphic illustration of this methodology and experimental design was provided 
 * [Introduction](#Introduction)
 * [Overview](#Overview)
 * [Demonstration 1](#Demonstration-1)
-* [Getting Started](#Getting Started-1)
 
 ## Demonstration 1 
 ## Supervised Binary Classification
@@ -29,7 +28,7 @@ In this demonstration, we will:
   * Calculate fifth-order N-grams 
   * Classify unknown DNA sequence fragments 100kb in length from two species (human and bat). 
 
-### Getting Started
+## Getting Started
 
 To get started, install and load the DNA-NAMER library. First, you'll need "devtools", "remotes", and "githubinstall" libraries.
 
