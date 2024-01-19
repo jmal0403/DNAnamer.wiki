@@ -4,7 +4,7 @@
 
 ## Introduction
 
-The discrete information source of DNA, nucleotide sequences, can be adequately represented as a stochastic process similar to Shannon’s language model (1948), where nucleotides [“A”,”C”,“G”,“T”] are analogous to the letters of a word and nucleotide sequence N-grams are analogous to the words of a sentence. The total number of N-gram sequences in a set is equal to $4^N$, where N is the order or the number of consecutive nucleotide sequences. For example, the second-order N-gram sequence set is:
+The discrete information source of DNA, nucleotide sequences, can be adequately represented as a stochastic process similar to Claude Shannon’s language model (1948), where nucleotides [“A”,”C”,“G”,“T”] are analogous to the letters of a word and nucleotide sequence N-grams are analogous to the words of a sentence. The total number of N-gram sequences in a set is equal to $4^N$, where N is the order or the number of consecutive nucleotide sequences. For example, the second-order N-gram sequence set is:
 
 [“AA”,“AC”,“AG”,“AT”,“CA”,“CC”,“CG”,“CT”,“GA”,“GC”,“GG”,“GT”,“TA”,“TC”,“TG”,“TT”]. 
 
@@ -20,6 +20,7 @@ A graphic illustration of this methodology and experimental design was provided 
 * [Introduction](#Introduction)
 * [Overview](#Overview)
 * [Demonstration 1](#Demonstration-1)
+* [Getting Started](#Getting Started-1)
 
 ## Demonstration 1 
 ## Supervised Binary Classification
@@ -69,8 +70,7 @@ bat.genome<-loadRefGenome("Miniopterus natalensis")
 sum(width(bat.genome))
 
 ```
-
-### Randomly pull sequence data.frames from reference genomes
+### Set the experimental parameters
 ```
 # Total Sequence of 20Mb
 total.seq = 20000000
@@ -83,7 +83,11 @@ segment.length = 100000
 
 # Number of Tests (N=200)
 no.tests<- total.seq/segment.length
+```
 
+### Randomly pull sequence data.frames from reference genomes
+
+```
 # Get Sequence Human Reference Genome
 human.seq.df <- getSequence("Homo sapiens", human.genome, total.seq, segment.length)
 
