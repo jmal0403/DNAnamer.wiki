@@ -87,11 +87,17 @@ no.tests<- total.seq/segment.length
 # Get Sequence Human Reference Genome
 human.seq.df <- getSequence("Homo sapiens", human.genome, total.seq, segment.length)
 
+# Check the resulting data.frame
+dim(human.seq.df)
+
 # Load Bat Reference Genome
 bat.seq.df <- getSequence("Miniopterus natalensis", bat.genome, total.seq, segment.length)
+
+# Check the resulting data.frame
+dim(bat.seq.df)
 ```
 
-### Calculate N-gram frequency tables and construct test-frequency matrix
+### Calculate N-gram frequency tables and construct test-frequency matrices
 ``` 
 human.df <- getFreqDF(human.seq.df, total.seq, segment.length, order, "H")
 bat.df <- getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
