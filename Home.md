@@ -153,18 +153,7 @@ The Random Forest Methodology was used to classify human, bat, and elephant sequ
 # Join the human and bat test-frequency data.frames
 final.df.2 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,], elephant.df[1:no.tests,])
 
-set.seed(27)
-train_index <- caret::createDataPartition(y=final.df.2$class, p=0.5, list=FALSE)
-## Subset the data
-train.df <- final.df.2[train_index, ]
-test.df <- final.df.2[-train_index, ]
-
-# run RF classification with sample hold-out validation
-rf.fit <- randomForest(as.factor(class) ~ ., data=train.df, ntree=300, keep.forest=TRUE, importance=TRUE, mtry=40, nPerm=100)
-rf.fit
-rf.pred = predict(rf.fit, newdata = test.df[,-(ncol(test.df))], decision.values =TRUE, proximity=FALSE, nodesize=40)
-table(rf.pred==test.df$class)
-prop.table(table(rf.pred==test.df$class))
+runRF(final.df.2)
 ```
 
 
