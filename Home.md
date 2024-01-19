@@ -50,8 +50,8 @@ remotes::install_git("https://github.com/jmal0403/DNAnamer", dependencies=TRUE, 
 library(DNAnamer)
 
 ```
-### Download Reference Genomes via NCBI
-
+### Download Reference Genomes from the NCBI's Genome Resource Database
+The Genome Resource Database can be found [here](https://www.ncbi.nlm.nih.gov/genome/browse/#!/overview/)
 To get started with the analysis, we need to download the reference genomes for both species.
 This is accomplished using the 'biomartr' package. These functions take a minute or so to complete.
 
