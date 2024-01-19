@@ -1,6 +1,6 @@
 # _DNA N-gram Analysis Framework (DNAnamer)_
-## John Stephen Malamon, PhD
-## January 18, 2024 
+### John Stephen Malamon, PhD
+### January 18, 2024 
 
 ## Introduction
 
@@ -104,7 +104,6 @@ human.df <- getFreqDF(human.seq.df, total.seq, segment.length, order, "H")
 
 # Calculate bat test-frequency matrices
 bat.df <- getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
-
 ```
 
 ### Run SVM (binary) classification
@@ -114,7 +113,7 @@ Namely, a radial kernel was selected with a cost of 3 and a sigma value of 0.2.
 
 ``` 
 # Join the human and bat test-frequency data.frames
-final.df <- bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
+final.df <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
 
 # run SVM 
 runSVM(final.df)
