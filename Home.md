@@ -8,6 +8,7 @@ Date: January 18, 2024
 * [Overview](#Overview)
 * [Getting-Started](#Getting-Started)
 * [Demonstration 1](#Demonstration-1)
+* [Demonstration 2](#Demonstration-2)
 
 ## Introduction
 
@@ -43,7 +44,6 @@ library("githubinstall")
 # Finally! We can install and load "DNAnamer"
 remotes::install_git("https://github.com/jmal0403/DNAnamer", dependencies=TRUE, force=TRUE)
 library(DNAnamer)
-
 ```
 
 ## Demonstration 1 
@@ -70,7 +70,6 @@ bat.genome<-loadRefGenome("Miniopterus natalensis")
 
 # Check that the bat reference genome loaded correctly
 sum(width(bat.genome))
-
 ```
 
 ### Set the experimental parameters
@@ -86,7 +85,6 @@ segment.length = 100000
 
 # Number of Tests (N=200)
 no.tests<- total.seq/segment.length
-
 ```
 
 ### Randomly pull sequence data.frames from reference genomes
@@ -103,7 +101,6 @@ bat.seq.df <- getSequence("Miniopterus natalensis", bat.genome, total.seq, segme
 
 # Check the resulting data.frame
 dim(bat.seq.df)
-
 ```
 
 ### Calculate N-gram frequency tables and construct test-frequency matrices
@@ -113,22 +110,21 @@ human.df <- getFreqDF(human.seq.df, total.seq, segment.length, order, "H")
 
 # Calculate bat test-frequency matrices
 bat.df <- getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
-
 ```
 
 ### Run SVM (binary) classification
 
 The Support Vector Machine (SVM) methodology was selected for the binary classification experiments. 
 Namely, a radial kernel was selected with a cost of 3 and a sigma value of 0.2. 
-
 ``` 
 # Join the human and bat test-frequency data.frames
 final.df <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
 
 # run SVM classification with sample hold-out validation
 runSVM(final.df)
-
 ```
+## Demonstration 2
+## Supervised Multi-class Classification
 
 
 
