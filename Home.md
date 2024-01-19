@@ -20,13 +20,13 @@ This methodology relies on two additional hypotheses. $H_2$ requires that DNA N-
 
 ## Overview
 
-A graphic illustration of this methodology and experimental design was provided in **Figure 1**, where continuous DNA segments ranging from 10 to 100kb in length were randomly selected from each of the five species’ (human, bat, elephant, koala, and dolphin) reference genomes to develop a training and validation sets, each consisting of 20Mb of continuous DNA sequence. The main goal of this experiment was to classify unknown sequence fragments based on established DNA N-gram frequency patterns. This experiment also examined the relationship between this model’s classification performance as a function of N-gram order and segment length. Therefore, second, third, fourth, and fifth order N-grams can be analyzed and compared. Specifically, unknown human DNA segments totaling 20Mb and ranging from 10 to 100kb were classified against each of the four mammals. The five sequence lengths tested were 10, 20, 40, 80, and 100kb. The number of validation tests was equal to the total sequence length (20Mb) divided by the segment length.  
+A graphic illustration of this methodology and experimental design was provided below in **Figure 1**, where continuous DNA segments ranging from 10 to 100kb in length were randomly selected from each of the five species’ (human, bat, elephant, koala, and dolphin) reference genomes to develop a training and validation sets, each consisting of 20Mb of continuous DNA sequence. The main goal of this experiment was to classify unknown sequence fragments based on established DNA N-gram frequency patterns. This experiment also examined the relationship between this model’s classification performance as a function of N-gram order and segment length. Therefore, second, third, fourth, and fifth order N-grams can be analyzed and compared. Specifically, unknown human DNA segments totaling 20Mb and ranging from 10 to 100kb were classified against each of the four mammals. The five sequence lengths tested were 10, 20, 40, 80, and 100kb. The number of validation tests was equal to the total sequence length (20Mb) divided by the segment length.  
 <br>
 ![](https://github.com/jmal0403/DNAnamer/blob/ec38b1534d6a8c1a7a34b7e135ba50b82f3a7dcd/vignettes/Figure_01.png)
 
 ## Getting Started
 
-To get started, install and load the DNA-NAMER library. First, you'll need the "devtools", "remotes", and "githubinstall" packages.
+To get started, install and load the DNAnamer library. First, you'll need the "devtools", "remotes", and "githubinstall" packages.
 
 ```
 # Install and Load "devtools"
@@ -49,9 +49,9 @@ library(DNAnamer)
 ## Demonstration 1 
 ## Supervised Binary Classification
 In this demonstration, we will:
-  * Analyze 20MB of DNA sequence from the human and bat reference genomes.
-  * Calculate fifth-order N-gram frequency tables.
-  * Classify unknown DNA sequence fragments 100kb in length from two species (human and bat). 
+  * Analyze 20MB of DNA sequence from the human and bat reference genomes
+  * Calculate fifth-order N-gram frequency tables
+  * Classify unknown DNA sequence fragments 100kb in length from two species (human and bat)
 
 ### Download Reference Genomes from the NCBI's Genome Resource Database
 The Genome Resource Database can be found [here](https://www.ncbi.nlm.nih.gov/genome/browse/#!/overview/)
@@ -87,22 +87,22 @@ segment.length = 100000
 no.tests<- total.seq/segment.length
 ```
 
-### Randomly pull sequence data.frames from reference genomes
+### Randomly pull sequence from reference genomes
 ```
-# Get Sequence Human Reference Genome
+# Get sequence data.frame from the human reference genome
 human.seq.df <- DNAnamer::getSequence("Homo sapiens", human.genome, total.seq, segment.length)
 
 # Check the resulting data.frame
 dim(human.seq.df)
 
-# Load Bat Reference Genome
+# Load bat reference genome
 bat.seq.df <- DNAnamer::getSequence("Miniopterus natalensis", bat.genome, total.seq, segment.length)
 
 # Check the resulting data.frame
 dim(bat.seq.df)
 ```
 
-### Calculate N-gram frequency tables and construct test-frequency matrices
+### Calculate N-gram frequency tables and construct test-frequency data.frames
 ``` 
 # Calculate human test-frequency matrices
 human.df <- getFreqDF(human.seq.df, total.seq, segment.length, order, "H")
@@ -113,7 +113,8 @@ bat.df <- getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
 ### Run SVM (binary) classification
 
 The Support Vector Machine (SVM) methodology was selected for the binary classification experiments. 
-Namely, a radial kernel was selected with a cost of 3 and a sigma value of 0.2. 
+Specifically, a radial kernel was selected with a cost of 3 and a sigma value of 0.2. 
+
 ``` 
 # Join the human and bat test-frequency data.frames
 final.df.1 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
@@ -121,19 +122,21 @@ final.df.1 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
 # run SVM classification with sample hold-out validation
 runSVM(final.df.1)
 ```
+You should see the SVM validation results with at least 99% accuracy. Next we will classify three species. 
+
 ## Demonstration 2
 ## Supervised Multi-class Classification
 In this demonstration, we will:
   * Analyze 20MB of DNA sequence from the human, bat, and elephant reference genomes.
   * Calculate fifth-order N-gram frequency tables.
-  * Classify unknown DNA sequence fragments 100kb in length from three species (human and bat). 
+  * Classify unknown DNA sequence fragments 100kb in length from three species. 
 
 ### Download the elephant reference genome
 ``` 
 # Load Elephant Reference Genome
 elephant.genome<-loadRefGenome("Elephas maximus")
 
-# Check that the human reference genome loaded correctly
+# Check that the genome loaded correctly
 sum(width(elephant.genome))
 ```
 ### Randomly pull sequence data.frames from reference genomes
@@ -141,9 +144,9 @@ sum(width(elephant.genome))
 # Get Sequence Human Reference Genome
 elephant.seq.df <- DNAnamer::getSequence("Elephas maximus", elephant.genome, total.seq, segment.length)
 ```
-### Calculate N-gram frequency tables and construct test-frequency matrices
+### Calculate N-gram frequency tables and construct test-frequency data.frames
 ``` 
-# Calculate human test-frequency matrices
+# Calculate human test-frequency data.frames
 elephant.df <- getFreqDF(elephant.seq.df, total.seq, segment.length, order, "E")
 ```
 ### Run RF (multi-class) classification
@@ -155,6 +158,8 @@ final.df.2 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,], eleph
 
 runRF(final.df.2)
 ```
+
+You should see the RF validation results (contingency table) with at least 98% accuracy.
 
 
 
