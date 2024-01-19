@@ -1,8 +1,8 @@
-# _DNA N-gram Analysis Framework (DNA-NAMER)_
-### John Stephen Malamon, PhD
-### January 18, 2024 
+# _DNA N-gram Analysis Framework (DNAnamer)_
+## John Stephen Malamon, PhD
+## January 18, 2024 
 
-# Introduction:
+## Introduction
 
 The discrete information source of DNA, nucleotide sequences, can be adequately represented as a stochastic process similar to Shannon’s language model (1948), where nucleotides [“A”,”C”,“G”,“T”] are analogous to the letters of a word and nucleotide sequence N-grams are analogous to the words of a sentence. The total number of N-gram sequences in a set is equal to $4^N$, where N is the order or the number of consecutive nucleotide sequences. For example, the second-order N-gram sequence set is:
 
@@ -10,16 +10,23 @@ The discrete information source of DNA, nucleotide sequences, can be adequately 
 
 This methodology relies on two additional hypotheses. $H_2$ requires that DNA N-grams such as bi-, tri-, and tetra-nucleotide pairings do not occur randomly, and H3 requires that these N-gram frequency patterns are conserved and identifiable. In fact, it has been well-demonstrated that di-, tri-, and poly-nucleotide repeats are not random and highly conserved. Given $H_2$ and $H_3$, DNA N-gram frequency patterns can be leveraged to construct a generalized stochastic model which can be used to efficiently solve a variety of supervised classification and data reduction problems relevant to genomics and genetics.
 
-# Overview:
+## Overview
 
 A graphic illustration of this methodology and experimental design was provided in **Figure 1**, where continuous DNA segments ranging from 10 to 100kb in length were randomly selected from each of the five species’ (human, bat, elephant, koala, and dolphin) reference genomes to develop a training and validation sets, each consisting of 10Mb of continuous DNA sequence. The main goal of this experiment was to classify unknown sequence fragments based on established DNA N-gram frequency patterns. This experiment also examined the relationship between this model’s classification performance as a function of N-gram order and segment length. Therefore, second, third, fourth, and fifth order N-grams can be analyzed and compared. Specifically, unknown human DNA segments totaling 10Mb and ranging from 10 to 100kb were classified against each of the four mammals. The five sequence lengths tested were 10, 20, 40, 80, and 100kb. The number of validation tests was equal to the total sequence length (10Mb) divided by the segment length.  
 <br>
 ![](https://github.com/jmal0403/DNAnamer/blob/93ee48fb516ed043539216c84d39b74d49f06e32/vignettes/Figure_01.png)
 
-## Demonstration 1 - Supervised Binary Classification
-In this demonstration, we will analyze 20MB of DNA sequence from the human and bat reference genomes.
+## Table of contents
+* [Introduction](#Introduction)
+* [Overview](#Overview)
+* [Demonstration 1](#Demonstration-1)
 
-We will calculate fifth-order N-grams to classify unknown DNA sequence fragments 100kb in length from two species (human and bat). 
+## Demonstration 1 
+## Supervised Binary Classification
+In this demonstration, we will:
+  * Analyze 20MB of DNA sequence from the human and bat reference genomes.
+  * Calculate fifth-order N-grams 
+  * Classify unknown DNA sequence fragments 100kb in length from two species (human and bat). 
 
 ### Getting Started
 
@@ -38,8 +45,9 @@ library("remotes")
 install.packages("githubinstall")
 library("githubinstall")
 
-# Finally! We can install "DNAnamer"
+# Finally! We can install and load "DNAnamer"
 remotes::install_git("https://github.com/jmal0403/DNAnamer")
+library(DNAnamer)
 
 ```
 ### Download Reference Genomes via NCBI
