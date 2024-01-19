@@ -46,13 +46,14 @@ install.packages("githubinstall")
 library("githubinstall")
 
 # Finally! We can install and load "DNAnamer"
-remotes::install_git("https://github.com/jmal0403/DNAnamer")
+remotes::install_git("https://github.com/jmal0403/DNAnamer", dependencies=TRUE, force=TRUE)
 library(DNAnamer)
 
 ```
 ### Download Reference Genomes via NCBI
 
-Next, we need to download the reference genomes for both species. 
+To get started with the analysis, we need to download the reference genomes for both species.
+This is accomplished using the 'biomartr' package. These functions take a minute or so to complete.
 
 ``` 
 # Load Human Reference Genome
