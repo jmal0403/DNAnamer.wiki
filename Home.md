@@ -57,6 +57,7 @@ Next, we need to download the reference genomes for both species.
 ``` 
 # Load Human Reference Genome
 human.genome<-loadRefGenome("Homo sapiens")
+
 # Load Bat Reference Genome
 bat.genome<-loadRefGenome("Miniopterus natalensis")
 ```
@@ -65,15 +66,19 @@ bat.genome<-loadRefGenome("Miniopterus natalensis")
 ```
 # Total Sequence
 total.seq = 20000000
+
 # N-gram Order
 order=5
+
 # DNA segment length
 segment.length = 100000
+
 # Number of Tests
 no.tests<- total.seq/segment.length
 
 # Get Sequence Human Reference Genome
 human.seq.df <- getSequence("Homo sapiens", human.genome, total.seq, segment.length)
+
 # Load Bat Reference Genome
 bat.seq.df <- getSequence("Miniopterus natalensis", bat.genome, total.seq, segment.length)
 ```
