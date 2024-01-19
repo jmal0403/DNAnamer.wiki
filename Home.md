@@ -90,13 +90,13 @@ no.tests<- total.seq/segment.length
 ### Randomly pull sequence data.frames from reference genomes
 ```
 # Get Sequence Human Reference Genome
-human.seq.df <- getSequence("Homo sapiens", human.genome, total.seq, segment.length)
+human.seq.df <- DNAnamer::getSequence("Homo sapiens", human.genome, total.seq, segment.length)
 
 # Check the resulting data.frame
 dim(human.seq.df)
 
 # Load Bat Reference Genome
-bat.seq.df <- getSequence("Miniopterus natalensis", bat.genome, total.seq, segment.length)
+bat.seq.df <- DNAnamer::getSequence("Miniopterus natalensis", bat.genome, total.seq, segment.length)
 
 # Check the resulting data.frame
 dim(bat.seq.df)
@@ -139,7 +139,7 @@ sum(width(elephant.genome))
 ### Randomly pull sequence data.frames from reference genomes
 ```
 # Get Sequence Human Reference Genome
-elephant.seq.df <- getSequence("Elephas maximus", elephant.genome, total.seq, segment.length)
+elephant.seq.df <- DNAnamer::getSequence("Elephas maximus", elephant.genome, total.seq, segment.length)
 ```
 ### Calculate N-gram frequency tables and construct test-frequency matrices
 ``` 
