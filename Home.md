@@ -99,7 +99,10 @@ dim(bat.seq.df)
 
 ### Calculate N-gram frequency tables and construct test-frequency matrices
 ``` 
+# Calculate human test-frequency matrices
 human.df <- getFreqDF(human.seq.df, total.seq, segment.length, order, "H")
+
+# Calculate bat test-frequency matrices
 bat.df <- getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
 
 ```
@@ -110,7 +113,7 @@ The Support Vector Machine (SVM) methodology was selected for the binary classif
 Namely, a radial kernel was selected with a cost of 3 and a sigma value of 0.2. 
 
 ``` 
-# join data.frames
+# Join the human and bat test-frequency data.frames
 final.df <- bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
 
 # run SVM 
