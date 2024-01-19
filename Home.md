@@ -72,16 +72,16 @@ sum(width(bat.genome))
 
 ### Randomly pull sequence data.frames from reference genomes
 ```
-# Total Sequence
+# Total Sequence of 20Mb
 total.seq = 20000000
 
 # N-gram Order
 order=5
 
-# DNA segment length
+# DNA segment length of 100kb
 segment.length = 100000
 
-# Number of Tests
+# Number of Tests (N=200)
 no.tests<- total.seq/segment.length
 
 # Get Sequence Human Reference Genome
