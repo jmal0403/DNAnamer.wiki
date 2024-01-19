@@ -1,17 +1,19 @@
 # _DNA N-gram Analysis Framework (DNAnamer)_
-### John Stephen Malamon, PhD
-### January 18, 2024 
+Author: John Stephen Malamon, PhD
+<br>
+Date: January 18, 2024 
 
 # Table of contents
 * [Introduction](#Introduction)
 * [Overview](#Overview)
-* [Demonstration 1](#Demonstration-1)
 * [Getting-Started](#Getting-Started)
+* [Demonstration 1](#Demonstration-1)
+
 ## Introduction
 
-The discrete information source of DNA, nucleotide sequences, can be adequately represented as a stochastic process similar to Claude Shannon’s language model (1948), where nucleotides [“A”,”C”,“G”,“T”] are analogous to the letters of a word and nucleotide sequence N-grams are analogous to the words of a sentence. The total number of N-gram sequences in a set is equal to $4^N$, where N is the order or the number of consecutive nucleotide sequences. For example, the second-order N-gram sequence set is:
+The discrete information source of DNA, nucleotide sequences, can be adequately represented as a stochastic process similar to Claude Shannon’s language model (1948), where nucleotides [A,C,G,T] are analogous to the letters of a word and nucleotide sequence N-grams are analogous to the words of a sentence. The total number of N-gram sequences in a set is equal to $4^N$, where N is the order or the number of consecutive nucleotide sequences. For example, the second-order N-gram sequence set is:
 
-[“AA”,“AC”,“AG”,“AT”,“CA”,“CC”,“CG”,“CT”,“GA”,“GC”,“GG”,“GT”,“TA”,“TC”,“TG”,“TT”]. 
+[AA,AC,AG,AT,CA,CC,CG,CT,GA,GC,GG,GT,TA,TC,TG,TT]. 
 
 This methodology relies on two additional hypotheses. $H_2$ requires that DNA N-grams such as bi-, tri-, and tetra-nucleotide pairings do not occur randomly, and H3 requires that these N-gram frequency patterns are conserved and identifiable. In fact, it has been well-demonstrated that di-, tri-, and poly-nucleotide repeats are not random and highly conserved. Given $H_2$ and $H_3$, DNA N-gram frequency patterns can be leveraged to construct a generalized stochastic model which can be used to efficiently solve a variety of supervised classification and data reduction problems relevant to genomics and genetics.
 
@@ -23,7 +25,7 @@ A graphic illustration of this methodology and experimental design was provided 
 
 ## Getting Started
 
-To get started, install and load the DNA-NAMER library. First, you'll need "devtools", "remotes", and "githubinstall" libraries.
+To get started, install and load the DNA-NAMER library. First, you'll need the "devtools", "remotes", and "githubinstall" packages.
 
 ```
 # Install and Load "devtools"
@@ -48,7 +50,7 @@ library(DNAnamer)
 ## Supervised Binary Classification
 In this demonstration, we will:
   * Analyze 20MB of DNA sequence from the human and bat reference genomes.
-  * Calculate fifth-order N-grams 
+  * Calculate fifth-order N-gram frequency tables.
   * Classify unknown DNA sequence fragments 100kb in length from two species (human and bat). 
 
 ### Download Reference Genomes from the NCBI's Genome Resource Database
