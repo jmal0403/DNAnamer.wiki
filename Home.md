@@ -59,8 +59,15 @@ This is accomplished using the 'biomartr' package. These functions take a minute
 # Load Human Reference Genome
 human.genome<-loadRefGenome("Homo sapiens")
 
+# Check that the human reference genome loaded correctly
+sum(width(human.genome))
+
 # Load Bat Reference Genome
 bat.genome<-loadRefGenome("Miniopterus natalensis")
+
+# Check that the bat reference genome loaded correctly
+sum(width(bat.genome))
+
 ```
 
 ### Randomly pull sequence data.frames from reference genomes
