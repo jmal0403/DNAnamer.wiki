@@ -88,7 +88,6 @@ no.tests<- total.seq/segment.length
 ```
 
 ### Randomly pull sequence data.frames from reference genomes
-
 ```
 # Get Sequence Human Reference Genome
 human.seq.df <- getSequence("Homo sapiens", human.genome, total.seq, segment.length)
@@ -111,7 +110,6 @@ human.df <- getFreqDF(human.seq.df, total.seq, segment.length, order, "H")
 # Calculate bat test-frequency matrices
 bat.df <- getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
 ```
-
 ### Run SVM (binary) classification
 
 The Support Vector Machine (SVM) methodology was selected for the binary classification experiments. 
@@ -125,8 +123,44 @@ runSVM(final.df)
 ```
 ## Demonstration 2
 ## Supervised Multi-class Classification
+In this demonstration, we will:
+  * Analyze 20MB of DNA sequence from the human, bat, and elephant reference genomes.
+  * Calculate fifth-order N-gram frequency tables.
+  * Classify unknown DNA sequence fragments 100kb in length from three species (human and bat). 
 
+### Download the elephant reference genome
+``` 
+# Load Elephant Reference Genome
+elephant.genome<-loadRefGenome("Elephas maximus")
 
+# Check that the human reference genome loaded correctly
+sum(width(elephant.genome))
+```
+### Randomly pull sequence data.frames from reference genomes
+```
+# Get Sequence Human Reference Genome
+elephant.seq.df <- getSequence("Elephas maximus", elephant.genome, total.seq, segment.length)
+```
+### Calculate N-gram frequency tables and construct test-frequency matrices
+``` 
+# Calculate human test-frequency matrices
+elephant.df <- getFreqDF(elephant.seq.df, total.seq, segment.length, order, "E")
+```
+### Run RF (multi-class) classification
+
+The Random Forest Methodology was used to classify human, bat, and elephant sequences
+``` 
+# Join the human and bat test-frequency data.frames
+final.df <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,], elephant.df[1:no.tests,])
+
+# run SVM classification with sample hold-out validation
+### Random Forest
+rf.fit <- randomForest(as.factor(class) ~ ., data=train.df, ntree=300, keep.forest=TRUE, importance=TRUE, mtry=40, nPerm=100)
+rf.fit
+rf.pred = predict(rf.fit, newdata = test.df[,-(ncol(test.df))], decision.values =TRUE, proximity=FALSE, nodesize=40)
+table(rf.pred==test.df$class)
+prop.table(table(rf.pred==test.df$class))
+```
 
 
 
