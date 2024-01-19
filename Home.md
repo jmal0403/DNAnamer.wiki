@@ -1,21 +1,6 @@
----
-title: "DNA N-gram Analysis Framework (DNA-NAMER)"
-author: "John Stephen Malamon, PhD"
-date: "January 18, 2024"
-output: rmarkdown::html_vignette
-vignette: >
-  %\VignetteIndexEntry{DNA-NAMER}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
----
-
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  eval = FALSE,
-  collapse = TRUE,
-  comment = "#>"
-)
-```
+# _DNA N-gram Analysis Framework (DNA-NAMER)_
+### John Stephen Malamon, PhD
+### January 18, 2024 
 
 # Introduction:
 
@@ -29,9 +14,7 @@ This methodology relies on two additional hypotheses. $H_2$ requires that DNA N-
 
 A graphic illustration of this methodology and experimental design was provided in **Figure 1**, where continuous DNA segments ranging from 10 to 100kb in length were randomly selected from each of the five species’ (human, bat, elephant, koala, and dolphin) reference genomes to develop a training and validation sets, each consisting of 10Mb of continuous DNA sequence. The main goal of this experiment was to classify unknown sequence fragments based on established DNA N-gram frequency patterns. This experiment also examined the relationship between this model’s classification performance as a function of N-gram order and segment length. Therefore, second, third, fourth, and fifth order N-grams can be analyzed and compared. Specifically, unknown human DNA segments totaling 10Mb and ranging from 10 to 100kb were classified against each of the four mammals. The five sequence lengths tested were 10, 20, 40, 80, and 100kb. The number of validation tests was equal to the total sequence length (10Mb) divided by the segment length.  
 <br>
-```{r echo=FALSE, out.width="90%", fig.cap = "Figure 1. Overview of DNA-NAMER methdology. A generalized stocastic framework for analyzing DNA sequences based on their N-gram frequency patterns."}
-knitr::include_graphics(paste0(getwd(),"/images/Figure_01.png"))
-```
+![](https://github.com/jmal0403/DNAnamer/blob/93ee48fb516ed043539216c84d39b74d49f06e32/vignettes/Figure_01.png)
 
 ## Demonstration 1 - Supervised Binary Classification
 In this demonstration, we will analyze 20MB of DNA sequence from the human and bat reference genomes.
@@ -56,7 +39,7 @@ install.packages("githubinstall")
 library("githubinstall")
 
 # Finally! We can install "DNAnamer"
-remotes::install_git("https://gitlab.com/jmal0403/DNAnamer")
+remotes::install_git("https://github.com/jmal0403/DNAnamer")
 
 ```
 ### Download Reference Genomes via NCBI
