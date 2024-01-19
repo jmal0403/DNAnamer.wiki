@@ -22,7 +22,7 @@ This methodology relies on two additional hypotheses. $H_2$ requires that DNA N-
 
 A graphic illustration of this methodology and experimental design was provided in **Figure 1**, where continuous DNA segments ranging from 10 to 100kb in length were randomly selected from each of the five species’ (human, bat, elephant, koala, and dolphin) reference genomes to develop a training and validation sets, each consisting of 20Mb of continuous DNA sequence. The main goal of this experiment was to classify unknown sequence fragments based on established DNA N-gram frequency patterns. This experiment also examined the relationship between this model’s classification performance as a function of N-gram order and segment length. Therefore, second, third, fourth, and fifth order N-grams can be analyzed and compared. Specifically, unknown human DNA segments totaling 20Mb and ranging from 10 to 100kb were classified against each of the four mammals. The five sequence lengths tested were 10, 20, 40, 80, and 100kb. The number of validation tests was equal to the total sequence length (20Mb) divided by the segment length.  
 <br>
-![](https://github.com/jmal0403/DNAnamer/blob/93ee48fb516ed043539216c84d39b74d49f06e32/vignettes/Figure_01.png)
+![](https://github.com/jmal0403/DNAnamer/blob/ec38b1534d6a8c1a7a34b7e135ba50b82f3a7dcd/vignettes/Figure_01.png)
 
 ## Getting Started
 
