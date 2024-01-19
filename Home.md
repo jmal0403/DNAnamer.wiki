@@ -116,10 +116,10 @@ The Support Vector Machine (SVM) methodology was selected for the binary classif
 Namely, a radial kernel was selected with a cost of 3 and a sigma value of 0.2. 
 ``` 
 # Join the human and bat test-frequency data.frames
-final.df <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
+final.df.1 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
 
 # run SVM classification with sample hold-out validation
-runSVM(final.df)
+runSVM(final.df.1)
 ```
 ## Demonstration 2
 ## Supervised Multi-class Classification
@@ -151,13 +151,13 @@ elephant.df <- getFreqDF(elephant.seq.df, total.seq, segment.length, order, "E")
 The Random Forest Methodology was used to classify human, bat, and elephant sequences
 ``` 
 # Join the human and bat test-frequency data.frames
-final.df <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,], elephant.df[1:no.tests,])
+final.df.2 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,], elephant.df[1:no.tests,])
 
 set.seed(27)
-train_index <- caret::createDataPartition(y=final.df$class, p=0.5, list=FALSE)
+train_index <- caret::createDataPartition(y=final.df.2$class, p=0.5, list=FALSE)
 ## Subset the data
-train.df <- final.df[train_index, ]
-test.df <- final.df[-train_index, ]
+train.df <- final.df.2[train_index, ]
+test.df <- final.df.2[-train_index, ]
 
 # run RF classification with sample hold-out validation
 rf.fit <- randomForest(as.factor(class) ~ ., data=train.df, ntree=300, keep.forest=TRUE, importance=TRUE, mtry=40, nPerm=100)
