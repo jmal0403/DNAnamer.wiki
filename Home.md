@@ -174,13 +174,15 @@ In this demonstration, we will:
 ### Download the elephant reference genome to use a the third species
 ``` 
 # Load Elephant Reference Genome
-elephant.genome<-loadRefGenome("Elephas maximus")
+elephant.genome <- loadRefGenome("Elephas maximus")
 
 # Check that the genome loaded correctly
 sum(width(elephant.genome))
 ```
 ### Randomly pull sequence data.frames from reference genomes
 ```
+# Make sure that we are analyzing fifth-order N-grams
+order = 5
 # Get Sequence Human Reference Genome
 elephant.seq.df <- DNAnamer::getSequence("Elephas maximus", elephant.genome, total.seq, segment.length)
 ```
@@ -194,12 +196,18 @@ elephant.df <- DNAnamer::getFreqDF(elephant.seq.df, total.seq, segment.length, o
 The Random Forest Methodology was used to classify human, bat, and elephant sequences
 ``` 
 # Join the human, bat, and elephant test-frequency data.frames
-final.df.2 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,], elephant.df[1:no.tests,])
+final.df.2 <- dplyr::bind_rows(human.df, bat.df, elephant.df)
 
 DNAnamer::runRF(final.df.2)
 ```
 
-You should see the RF validation results (contingency table) with at least 98% accuracy.
+You should see the RF validation results (3 by 3 contingency table) with at least 95% accuracy.
 
+For example, 
+
+   B  E  H class.error
+B 92  3  5        0.08
+E  2 97  1        0.03
+H  5  0 95        0.05
 
 
