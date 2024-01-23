@@ -115,6 +115,7 @@ bat.df <- DNAnamer::getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
 
 ### Plot N-gram frequency data.frame
 ``` 
+library(ggpubr)
 # Extract only the second-order N-grams
 human.df.2 <- getFreqTables(human.df, 2, "human")
 bat.df.2 <- getFreqTables(bat.df, 2, "bat")
@@ -136,7 +137,7 @@ df.long <- melt(df1, id=c('seq', 'organism', 'mean', 'sd'))
 
 y.upper = 0.16
 dev.new(width=8, height=6, unit="in")
-df.long$organism <- factor(df.long$organism, levels = c('human', 'elephant'))
+df.long$organism <- factor(df.long$organism, levels = c('human', 'bat'))
 p <- ggboxplot(df.long, x = "seq", y = "value", color = "organism", palette = "jco", xlab="Sequence", ylab="Frequency", ylim=c(0,y.upper), notch=TRUE) + font("legend.title", face = "bold", size=18)+ font("legend.text", size=18) + font("xlab", size = 18, face = "bold")+ font("ylab", size = 18, face = "bold")
 p + stat_compare_means(aes(group = organism), label = "p.signif", size=6) +  font("xy.text", size = 16)
 ```
@@ -154,9 +155,13 @@ Specifically, a radial kernel was selected with a cost of 3 and a sigma value of
 final.df.1 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
 
 # run SVM classification with sample hold-out validation
-DNAnamer::runSVM(final.df.1)
+roc.1 <- DNAnamer::runSVM(final.df.1)
+roc.1$auc
+
+# Plot the AUC
+plot(roc.1) 
 ```
-You should see the SVM validation results with at least 99% accuracy. Next we will classify three species. 
+You should see the SVM validation results with an AUC of 1. Next, we will classify three species. 
 
 ## Demonstration 2
 ## Supervised Multi-class Classification
@@ -166,7 +171,7 @@ In this demonstration, we will:
   * Train a Random Forest (RF) model for multi-class (greater than 2 groups) classification
   * Classify unknown DNA sequence fragments 100kb in length from three species 
 
-### Download the elephant reference genome
+### Download the elephant reference genome to use a the third species
 ``` 
 # Load Elephant Reference Genome
 elephant.genome<-loadRefGenome("Elephas maximus")
