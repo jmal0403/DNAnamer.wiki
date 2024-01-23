@@ -102,6 +102,7 @@ bat.seq.df <- DNAnamer::getSequence("Miniopterus natalensis", bat.genome, total.
 # Check the resulting data.frame
 dim(bat.seq.df)
 ```
+The getSequences() function returns a data.frame with 10kb contiguous sequences 'segment.length', where the number of rows is equal to the 'no.tests'. In this demonstration, the data.frame should be 201 by 1. Next, we will calcuate the N-gram frequency tables for all segments.
 
 ### Calculate N-gram frequency tables and construct test-frequency data.frames
 ``` 
@@ -112,6 +113,21 @@ human.df <- DNAnamer::getFreqDF(human.seq.df, total.seq, segment.length, order, 
 bat.df <- DNAnamer::getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
 ```
 
+### Plot N-gram frequency data.frame
+``` 
+
+# Bind the two test-frequency matrices
+freq.df.1 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
+
+# Calculate frequency means and standard deviations
+df1  = transform(df, mean=rowMeans(freq.df.1[cols]), sd=apply(freq.df.1[cols],1, sd))
+
+# Convert to long format for plotting
+df.long <- melt(df1, id=c('seq', 'organism', 'mean', 'sd'))
+
+
+
+```
 ### Figure 2. Plot second-order N-gram frequency tables
 <img src="https://github.com/jmal0403/DNAnamer/blob/81cfccb69342d0a5d5fc5c43c6f6e072317591dd/vignettes/Figure_02A.png" width="50%" height="50%">
 
