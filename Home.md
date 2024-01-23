@@ -203,11 +203,4 @@ DNAnamer::runRF(final.df.2)
 
 You should see the RF validation results (3 by 3 contingency table) with at least 95% accuracy.
 
-For example, 
-
-   B  E  H class.error
-B 92  3  5        0.08
-E  2 97  1        0.03
-H  5  0 95        0.05
-
 
