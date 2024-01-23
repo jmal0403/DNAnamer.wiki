@@ -160,8 +160,11 @@ roc.1$auc
 
 # Plot the AUC
 plot(roc.1) 
-```
+``` 
 You should see the SVM validation results with an AUC of 1. Next, we will classify three species. 
+
+### Figure 3. Area under the reciever operating characteristic curve 
+<img src="https://github.com/jmal0403/DNAnamer/blob/1057c4a6c4e86a2492a1f7a0b4f3679133b14553/vignettes/Figure_03.png" width="50%" height="50%">
 
 ## Demonstration 2
 ## Supervised Multi-class Classification
