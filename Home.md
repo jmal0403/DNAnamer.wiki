@@ -115,6 +115,12 @@ bat.df <- DNAnamer::getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
 
 ### Plot N-gram frequency data.frame
 ``` 
+# Extract only the second-order N-grams
+human.df.2 <- getFreqTables(human.df, 2, "human")
+bat.df.2 <- getFreqTables(bat.df, 2, "bat")
+
+end <- ncol(human.df.2)-1
+cols = c(2:end)
 
 # Bind the two test-frequency matrices
 freq.df.1 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
