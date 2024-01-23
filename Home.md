@@ -119,21 +119,28 @@ bat.df <- DNAnamer::getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
 human.df.2 <- getFreqTables(human.df, 2, "human")
 bat.df.2 <- getFreqTables(bat.df, 2, "bat")
 
-end <- ncol(human.df.2)
+# Set boundaries
+end <- ncol(human.df.2)-1
 cols = c(2:end)
 
 # Bind the two test-frequency matrices
-freq.df.1 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
+df <- as.data.frame(bind_rows(human.df.2, bat.df.2))
 
 # Calculate frequency means and standard deviations
-df1  = transform(df, mean=rowMeans(freq.df.1[cols]), sd=apply(freq.df.1[cols],1, sd))
+df1  = transform(df, mean=rowMeans(df[cols]), sd=apply(df[cols],1, sd))
 
 # Convert to long format for plotting
 df.long <- melt(df1, id=c('seq', 'organism', 'mean', 'sd'))
 
+# Now we can plot 
 
-
+y.upper = 0.16
+dev.new(width=8, height=6, unit="in")
+df.long$organism <- factor(df.long$organism, levels = c('human', 'elephant'))
+p <- ggboxplot(df.long, x = "seq", y = "value", color = "organism", palette = "jco", xlab="Sequence", ylab="Frequency", ylim=c(0,y.upper), notch=TRUE) + font("legend.title", face = "bold", size=18)+ font("legend.text", size=18) + font("xlab", size = 18, face = "bold")+ font("ylab", size = 18, face = "bold")
+p + stat_compare_means(aes(group = organism), label = "p.signif", size=6) +  font("xy.text", size = 16)
 ```
+
 ### Figure 2. Plot second-order N-gram frequency tables
 <img src="https://github.com/jmal0403/DNAnamer/blob/81cfccb69342d0a5d5fc5c43c6f6e072317591dd/vignettes/Figure_02A.png" width="50%" height="50%">
 
