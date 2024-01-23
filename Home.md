@@ -87,7 +87,6 @@ segment.length = 100000
 # Number of Tests (N=200)
 no.tests <- total.seq/segment.length
 ```
-
 ### Randomly pull sequence from reference genomes
 ```
 # Get sequence data.frame from the human reference genome
@@ -111,6 +110,10 @@ human.df <- DNAnamer::getFreqDF(human.seq.df, total.seq, segment.length, order, 
 # Calculate bat test-frequency matrices
 bat.df <- DNAnamer::getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
 ```
+
+# Plot second-order N-gram frequency tables
+![](https://github.com/jmal0403/DNAnamer/blob/ec38b1534d6a8c1a7a34b7e135ba50b82f3a7dcd/vignettes/Figure_02A.png)
+
 ### Run SVM (binary) classification
 
 The Support Vector Machine (SVM) methodology was selected for the binary classification experiments. 
