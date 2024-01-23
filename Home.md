@@ -62,13 +62,13 @@ This is accomplished using the 'biomartr' package. These functions take a minute
 Once this has been run, you can load the reference genomes from memory.
 ``` 
 # Load Human Reference Genome
-human.genome <- loadRefGenome("Homo sapiens")
+human.genome <- DNAnamer::loadRefGenome("Homo sapiens")
 
 # Check that the human reference genome loaded correctly
 sum(width(human.genome))
 
 # Load Bat Reference Genome
-bat.genome <- loadRefGenome("Miniopterus natalensis")
+bat.genome <- DNAnamer::loadRefGenome("Miniopterus natalensis")
 
 # Check that the bat reference genome loaded correctly
 sum(width(bat.genome))
@@ -93,7 +93,7 @@ no.tests <- total.seq/segment.length
 # Get sequence data.frame from the human reference genome
 human.seq.df <- DNAnamer::getSequence("Homo sapiens", human.genome, total.seq, segment.length)
 
-# Check the resulting data.frame. 
+# Check the resulting data.frame
 dim(human.seq.df)
 
 # Load bat reference genome
