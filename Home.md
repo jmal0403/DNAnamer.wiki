@@ -51,7 +51,7 @@ library(DNAnamer)
 In this demonstration, we will:
   * Analyze 20MB of DNA sequence from the human and bat reference genomes
   * Calculate fifth-order N-gram frequency tables
-  * Train a Support Vector Machine (SVM) model for binary classication
+  * Train a Support Vector Machine (SVM) model for binary classification
   * Classify unknown DNA sequence fragments 100kb in length from two species, totaling 10MB of sequence each
 
 ### Download reference genomes from the NCBI's Genome Resource Database
@@ -130,7 +130,7 @@ You should see the SVM validation results with at least 99% accuracy. Next we wi
 In this demonstration, we will:
   * Analyze 20MB of DNA sequence from the human, bat, and elephant reference genomes
   * Calculate fifth-order N-gram frequency tables
-  * Train a Random Forest (RF) model for multi-class (greater than 2 groups) classication
+  * Train a Random Forest (RF) model for multi-class (greater than 2 groups) classification
   * Classify unknown DNA sequence fragments 100kb in length from three species 
 
 ### Download the elephant reference genome
