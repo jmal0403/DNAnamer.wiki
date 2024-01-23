@@ -51,22 +51,23 @@ library(DNAnamer)
 In this demonstration, we will:
   * Analyze 20MB of DNA sequence from the human and bat reference genomes
   * Calculate fifth-order N-gram frequency tables
-  * Classify unknown DNA sequence fragments 100kb in length from two species (human and bat)
+  * Train a Support Vector Machine (SVM) model for binary classication
+  * Classify unknown DNA sequence fragments 100kb in length from two species, totaling 10MB of sequence each
 
-### Download Reference Genomes from the NCBI's Genome Resource Database
+### Download reference genomes from the NCBI's Genome Resource Database
 The Genome Resource Database can be found [here](https://www.ncbi.nlm.nih.gov/genome/browse/#!/overview/)
 To get started with the analysis, we need to download the reference genomes for both species.
 This is accomplished using the 'biomartr' package. These functions take a minute or so to complete.
-
+Once this has been run, you can load the reference genomes from memory.
 ``` 
 # Load Human Reference Genome
-human.genome<-loadRefGenome("Homo sapiens")
+human.genome <- loadRefGenome("Homo sapiens")
 
 # Check that the human reference genome loaded correctly
 sum(width(human.genome))
 
 # Load Bat Reference Genome
-bat.genome<-loadRefGenome("Miniopterus natalensis")
+bat.genome <- loadRefGenome("Miniopterus natalensis")
 
 # Check that the bat reference genome loaded correctly
 sum(width(bat.genome))
@@ -78,13 +79,13 @@ sum(width(bat.genome))
 total.seq = 20000000
 
 # N-gram Order
-order=5
+order = 5
 
 # DNA segment length of 100kb
 segment.length = 100000
 
 # Number of Tests (N=200)
-no.tests<- total.seq/segment.length
+no.tests <- total.seq/segment.length
 ```
 
 ### Randomly pull sequence from reference genomes
@@ -92,7 +93,7 @@ no.tests<- total.seq/segment.length
 # Get sequence data.frame from the human reference genome
 human.seq.df <- DNAnamer::getSequence("Homo sapiens", human.genome, total.seq, segment.length)
 
-# Check the resulting data.frame
+# Check the resulting data.frame. 
 dim(human.seq.df)
 
 # Load bat reference genome
@@ -105,10 +106,10 @@ dim(bat.seq.df)
 ### Calculate N-gram frequency tables and construct test-frequency data.frames
 ``` 
 # Calculate human test-frequency matrices
-human.df <- getFreqDF(human.seq.df, total.seq, segment.length, order, "H")
+human.df <- DNAnamer::getFreqDF(human.seq.df, total.seq, segment.length, order, "H")
 
 # Calculate bat test-frequency matrices
-bat.df <- getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
+bat.df <- DNAnamer::getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
 ```
 ### Run SVM (binary) classification
 
@@ -120,16 +121,17 @@ Specifically, a radial kernel was selected with a cost of 3 and a sigma value of
 final.df.1 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
 
 # run SVM classification with sample hold-out validation
-runSVM(final.df.1)
+DNAnamer::runSVM(final.df.1)
 ```
 You should see the SVM validation results with at least 99% accuracy. Next we will classify three species. 
 
 ## Demonstration 2
 ## Supervised Multi-class Classification
 In this demonstration, we will:
-  * Analyze 20MB of DNA sequence from the human, bat, and elephant reference genomes.
-  * Calculate fifth-order N-gram frequency tables.
-  * Classify unknown DNA sequence fragments 100kb in length from three species. 
+  * Analyze 20MB of DNA sequence from the human, bat, and elephant reference genomes
+  * Calculate fifth-order N-gram frequency tables
+  * Train a Random Forest (RF) model for multi-class (greater than 2 groups) classication
+  * Classify unknown DNA sequence fragments 100kb in length from three species 
 
 ### Download the elephant reference genome
 ``` 
@@ -147,16 +149,16 @@ elephant.seq.df <- DNAnamer::getSequence("Elephas maximus", elephant.genome, tot
 ### Calculate N-gram frequency tables and construct test-frequency data.frames
 ``` 
 # Calculate human test-frequency data.frames
-elephant.df <- getFreqDF(elephant.seq.df, total.seq, segment.length, order, "E")
+elephant.df <- DNAnamer::getFreqDF(elephant.seq.df, total.seq, segment.length, order, "E")
 ```
-### Run RF (multi-class) classification
+### Run RF classification
 
 The Random Forest Methodology was used to classify human, bat, and elephant sequences
 ``` 
-# Join the human and bat test-frequency data.frames
+# Join the human, bat, and elephant test-frequency data.frames
 final.df.2 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,], elephant.df[1:no.tests,])
 
-runRF(final.df.2)
+DNAnamer::runRF(final.df.2)
 ```
 
 You should see the RF validation results (contingency table) with at least 98% accuracy.
