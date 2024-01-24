@@ -222,8 +222,24 @@ The Random Forest Methodology was used to classify human, bat, and elephant sequ
 # Join the human, bat, and elephant test-frequency data.frames
 final.df.2 <- dplyr::bind_rows(human.df, bat.df, elephant.df)
 
-DNAnamer::runRF(final.df.2)
+rf.fit <- DNAnamer::runRF(final.df.2)
 ```
+
+Plot RF results
+``` 
+### Create data.frame for RF results - Out-of-bag error
+oob.err.data <- data.frame(
+  Trees = rep(1:nrow(rf.fit$err.rate), 4), 
+  Type = rep(c("OOB","B","E", "H"), each = nrow(rf.fit$err.rate)),
+  Error = c(rf.fit$err.rate[,"OOB"], rf.fit$err.rate[,"B"], rf.fit$err.rate[,"E"], rf.fit$err.rate[,"H"]))
+
+# Plot OOB Error for each class
+ggplot(data = oob.err.data, aes(x = Trees, y= Error)) + geom_line(aes(color = Type)) + theme_bw() + theme(strip.background =element_rect(fill="royalblue3")) + theme(text=element_text(size=18)) + ylim(0, 0.3) 
+
+```
+### Figure 4. Out-of-bag error 
+<img src="https://github.com/jmal0403/DNAnamer/blob/a275fd9a77df481a05650db2c0aa016a07f98ae9/vignettes/Figure_04.png" width="50%" height="50%">
+
 ### Conclusion - Demonstration 2
 
 You should see the RF validation results (3 by 3 contingency table) with at least 95% accuracy.
