@@ -222,10 +222,17 @@ The Random Forest Methodology was used to classify human, bat, and elephant sequ
 # Join the human, bat, and elephant test-frequency data.frames
 final.df.2 <- dplyr::bind_rows(human.df, bat.df, elephant.df)
 
+# Run Random Forest
 rf.fit <- DNAnamer::runRF(final.df.2)
 ```
 
-Plot RF results
+### Results - RF contingency table
+| | Bat | Elephant | Human |
+|---|---|---|---|
+| Bat | 94 | 0 | 6 |
+| Elephant | 0 | 100 | 0 |
+| Human | 5 | 0 | 95 |
+
 ``` 
 ### Create data.frame for RF results - Out-of-bag error
 oob.err.data <- data.frame(
