@@ -88,6 +88,7 @@ segment.length = 100000
 # Number of Tests (N=200)
 no.tests <- total.seq/segment.length
 ```
+
 ### Randomly pull sequence from reference genomes
 ```
 # Get sequence data.frame from the human reference genome
@@ -102,9 +103,11 @@ bat.seq.df <- DNAnamer::getSequence("Miniopterus natalensis", bat.genome, total.
 # Check the resulting data.frame
 dim(bat.seq.df)
 ```
-The getSequences() function returns a data.frame with 10kb contiguous sequences 'segment.length', where the number of rows is equal to the 'no.tests'. In this demonstration, the data.frame should be 200 by 1. Next, we will calcuate the N-gram frequency tables for all segments.
+The getSequences() function returns a data.frame with 200 rows of contiguous sequences 100kb in length 'segment.length'. In this demonstration, the data.frame should be 200 by 1. Next, we will calcuate the N-gram frequency tables for all DNA segments.
 
-### Calculate N-gram frequency tables and construct test-frequency data.frames
+### Calculate N-gram frequency tables and construct test-frequency data.frames. The test-frequency data.frame is 200 by 1361. 
+The number of columns is equal to number of cumulative N-grams or $4^2$+$4^3$+$4^4$+$4^5$ plus one. The last column contains a variable called 'class', which indicates the species type. 
+
 ``` 
 # Calculate human test-frequency matrices
 human.df <- DNAnamer::getFreqDF(human.seq.df, total.seq, segment.length, order, "H")
@@ -115,7 +118,9 @@ bat.df <- DNAnamer::getFreqDF(bat.seq.df, total.seq, segment.length, order, "B")
 
 ### Plot N-gram frequency data.frame
 ``` 
+### 'ggpubr' is needed the ggboxplot() function
 library(ggpubr)
+
 # Extract only the second-order N-grams
 human.df.2 <- getFreqTables(human.df, 2, "human")
 bat.df.2 <- getFreqTables(bat.df, 2, "bat")
@@ -124,8 +129,8 @@ bat.df.2 <- getFreqTables(bat.df, 2, "bat")
 end <- ncol(human.df.2)-1
 cols = c(2:end)
 
-# Bind the two test-frequency matrices
-df <- as.data.frame(bind_rows(human.df.2, bat.df.2))
+# Row-bind the two test-frequency matrices
+df <- as.data.frame(dplyr::bind_rows(human.df.2, bat.df.2))
 
 # Calculate frequency means and standard deviations
 df1  = transform(df, mean=rowMeans(df[cols]), sd=apply(df[cols],1, sd))
@@ -134,15 +139,15 @@ df1  = transform(df, mean=rowMeans(df[cols]), sd=apply(df[cols],1, sd))
 df.long <- melt(df1, id=c('seq', 'organism', 'mean', 'sd'))
 
 # Now we can plot 
-
 y.upper = 0.16
 dev.new(width=8, height=6, unit="in")
 df.long$organism <- factor(df.long$organism, levels = c('human', 'bat'))
 p <- ggboxplot(df.long, x = "seq", y = "value", color = "organism", palette = "jco", xlab="Sequence", ylab="Frequency", ylim=c(0,y.upper), notch=TRUE) + font("legend.title", face = "bold", size=18)+ font("legend.text", size=18) + font("xlab", size = 18, face = "bold")+ font("ylab", size = 18, face = "bold")
+
 p + stat_compare_means(aes(group = organism), label = "p.signif", size=6) +  font("xy.text", size = 16)
 ```
 
-### Figure 2. Plot second-order N-gram frequency tables
+### Figure 2. Plot second-order N-gram frequencies for human versus bat
 <img src="https://github.com/jmal0403/DNAnamer/blob/81cfccb69342d0a5d5fc5c43c6f6e072317591dd/vignettes/Figure_02A.png" width="50%" height="50%">
 
 ### Run SVM (binary) classification
@@ -154,17 +159,18 @@ Specifically, a radial kernel was selected with a cost of 3 and a sigma value of
 # Join the human and bat test-frequency data.frames
 final.df.1 <- dplyr::bind_rows(human.df[1:no.tests,], bat.df[1:no.tests,])
 
-# run SVM classification with sample hold-out validation
+# run SVM classification with 50/50 sample hold-out validation
 roc.1 <- DNAnamer::runSVM(final.df.1)
 roc.1$auc
 
 # Plot the AUC
 plot(roc.1) 
 ``` 
-You should see the SVM validation results with an AUC of 1. Next, we will classify three species. 
-
 ### Figure 3. Area under the reciever operating characteristic curve 
 <img src="https://github.com/jmal0403/DNAnamer/blob/1057c4a6c4e86a2492a1f7a0b4f3679133b14553/vignettes/Figure_03.png" width="50%" height="50%">
+
+### Conclusion - Demonstration 1
+You should see the SVM validation results with an AUC of 1. This experiment can be repeated by changing the experimental parameters and re-analyzing. Next, we will classify three species. 
 
 ## Demonstration 2
 ## Supervised Multi-class Classification
@@ -182,13 +188,28 @@ elephant.genome <- loadRefGenome("Elephas maximus")
 # Check that the genome loaded correctly
 sum(width(elephant.genome))
 ```
+
+### Set the experimental parameters
+```
+# Total Sequence of 20Mb
+total.seq = 20000000
+
+# N-gram Order
+order = 5
+
+# DNA segment length of 100kb
+segment.length = 100000
+
+# Number of Tests (N=200)
+no.tests <- total.seq/segment.length
+```
+
 ### Randomly pull sequence data.frames from reference genomes
 ```
-# Make sure that we are analyzing fifth-order N-grams
-order = 5
 # Get Sequence Human Reference Genome
 elephant.seq.df <- DNAnamer::getSequence("Elephas maximus", elephant.genome, total.seq, segment.length)
 ```
+
 ### Calculate N-gram frequency tables and construct test-frequency data.frames
 ``` 
 # Calculate human test-frequency data.frames
@@ -203,6 +224,7 @@ final.df.2 <- dplyr::bind_rows(human.df, bat.df, elephant.df)
 
 DNAnamer::runRF(final.df.2)
 ```
+### Conclusion - Demonstration 2
 
 You should see the RF validation results (3 by 3 contingency table) with at least 95% accuracy.
 
