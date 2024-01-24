@@ -60,6 +60,7 @@ The Genome Resource Database can be found [here](https://www.ncbi.nlm.nih.gov/ge
 To get started with the analysis, we need to download the reference genomes for both species.
 This is accomplished using the 'biomartr' package. These functions take a minute or so to complete.
 Once this has been run, you can load the reference genomes from memory.
+
 ``` 
 # Load Human Reference Genome
 human.genome <- DNAnamer::loadRefGenome("Homo sapiens")
@@ -103,10 +104,11 @@ bat.seq.df <- DNAnamer::getSequence("Miniopterus natalensis", bat.genome, total.
 # Check the resulting data.frame
 dim(bat.seq.df)
 ```
+
 The getSequences() function returns a data.frame with 200 rows of contiguous sequences 100kb in length 'segment.length'. In this demonstration, the data.frame should be 200 by 1. Next, we will calcuate the N-gram frequency tables for all DNA segments.
 
-### Calculate N-gram frequency tables and construct test-frequency data.frames. The test-frequency data.frame is 200 by 1361. 
-The number of columns is equal to number of cumulative N-grams or $4^2$+$4^3$+$4^4$+$4^5$ plus one. The last column contains a variable called 'class', which indicates the species type. 
+### Calculate N-gram frequency tables and construct test-frequency data.frames.
+The number of columns is equal to number of cumulative N-grams or $4^2$ + $4^3$ + $4^4$ + $4^5$ plus one. The last column contains a variable called 'class', which indicates the species type. The test-frequency data.frame is 200 by 1361. 
 
 ``` 
 # Calculate human test-frequency matrices
@@ -170,7 +172,7 @@ plot(roc.1)
 <img src="https://github.com/jmal0403/DNAnamer/blob/1057c4a6c4e86a2492a1f7a0b4f3679133b14553/vignettes/Figure_03.png" width="50%" height="50%">
 
 ### Conclusion - Demonstration 1
-You should see the SVM validation results with an AUC of 1. This experiment can be repeated by changing the experimental parameters and re-analyzing. Next, we will classify three species. 
+You should see the SVM validation results with an AUC of 1. This experiment can be repeated by changing the experimental parameters and re-analyzing. Next, we will classify three species using Random Forests. 
 
 ## Demonstration 2
 ## Supervised Multi-class Classification
@@ -217,7 +219,7 @@ elephant.df <- DNAnamer::getFreqDF(elephant.seq.df, total.seq, segment.length, o
 ```
 ### Run RF classification
 
-The Random Forest Methodology was used to classify human, bat, and elephant sequences
+The Random Forest methodology was used to classify human, bat, and elephant sequences. Specifically, 300 trees, an mtry value of 40, and 100 permutations were used. 
 ``` 
 # Join the human, bat, and elephant test-frequency data.frames
 final.df.2 <- dplyr::bind_rows(human.df, bat.df, elephant.df)
@@ -226,15 +228,16 @@ final.df.2 <- dplyr::bind_rows(human.df, bat.df, elephant.df)
 rf.fit <- DNAnamer::runRF(final.df.2)
 ```
 
-### Results - RF contingency table
+### Table 1. RF contingency table
 | | Bat | Elephant | Human |
 |---|---|---|---|
 | Bat | 94 | 0 | 6 |
 | Elephant | 0 | 100 | 0 |
 | Human | 5 | 0 | 95 |
 
+### Out-of-bag error
 ``` 
-### Create data.frame for RF results - Out-of-bag error
+# Create data.frame for RF results
 oob.err.data <- data.frame(
   Trees = rep(1:nrow(rf.fit$err.rate), 4), 
   Type = rep(c("OOB","B","E", "H"), each = nrow(rf.fit$err.rate)),
@@ -249,6 +252,7 @@ ggplot(data = oob.err.data, aes(x = Trees, y= Error)) + geom_line(aes(color = Ty
 
 ### Conclusion - Demonstration 2
 
-You should see the RF validation results (3 by 3 contingency table) with at least 95% accuracy.
+You can see the RF validation results (3 by 3 contingency table) with at least 95% accuracy.
+The OOB estimate of error rate is 3.67%. 
 
 
