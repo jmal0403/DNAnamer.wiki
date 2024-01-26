@@ -9,6 +9,7 @@ Date: January 18, 2024
 * [Getting-Started](#Getting-Started)
 * [Demonstration 1](#Demonstration-1)
 * [Demonstration 2](#Demonstration-2)
+* [Benchmarking](#Benchmarking)
 
 ## Introduction
 
@@ -255,4 +256,32 @@ ggplot(data = oob.err.data, aes(x = Trees, y= Error)) + geom_line(aes(color = Ty
 You can see the RF validation results (3 by 3 contingency table) with at least 95% accuracy.
 The OOB estimate of error rate is 3.67%. 
 
+## Benchmarking 
 
+A computational performance benchmarking was performed on the human reference genome. Total runtimes (seconds), the number of iterations per second (iterations/second), the total memory allocated (GB), and core seconds (runtime/cores) were recorded on a 2.4 GHz 8-Core Intel Core i9 processor with 64GB of available memory. Performance benchmarks were provided for all necessary functions and the five DNA segment lengths. 20Mb of DNA sequences were processed for each of the eight benchmark experiments. Fifth-order N-gram analysis was performed to provide a realistic estimation of the computational resources required to replicate these experiments. 
+
+### Table 2. Computational performance benchmarks for fifth-order N-gram analysis
+
+Fifth-order N-grams were used to provide an approximation of this model’s computational performance using a total of 20Mb of DNA sequence for each benchmark. Three functions were required to perform supervised classification. They were getSequence(), getFreqDF(), and binaryClassification(). 
+
+| Function | Segment Length (kb) | Total Runtime (seconds) | Core Seconds | Maximum Memory (GB) | Iterations per second |
+|---|---|---|---|---|---|
+| getSequence | 10 | 19.2 | 2.40 | 4.75 | 0.052 |
+| getSequence | 20 | 18.7 | 2.34 | 4.77 | 0.054 |
+| getSequence | 40 | 18.8 | 2.35 | 4.74 | 0.053 |
+| getSequence | 80 | 18.5 | 2.31 | 4.77 | 0.054 |
+| getSequence | 100 | 18.9 | 2.36 | 4.76 | 0.053 |
+| getFreqDF | 10 | 69.6 | 8.70 | 32.3 | 0.014 |
+| getFreqDF | 20 | 45.4 | 5.68 | 16.7 | 0.022 |
+| getFreqDF | 40 | 34.4 | 4.3 | 12.7 | 0.029 |
+| getFreqDF | 80 | 32.6 | 4.08 | 11.7 | 0.031 |
+| getFreqDF | 100 | 30.8 | 3.85 | 11.5 | 0.033 |
+| binaryClassification | 10 | 44.2 | 5.53 | 1.4 | 0.022 |
+| binaryClassification | 20 | 10.4 | 1.3 | 0.74 | 0.096 |
+| binaryClassification | 40 | 2.57 | 0.32 | 0.39 | 0.389 |
+| binaryClassification | 80 | 0.89 | 0.11 | 0.22 | 0.112 |
+| binaryClassification | 100 | 0.71 | 0.09 | 0.19 | 0.14 |
+
+### Conclusion - Benchmarking
+
+On average, the getSequence() function required 19 seconds to process 20MB of DNA using 4.7GB of memory. The getFreqDF() function calculated the N-gram frequency tables and required between 30 and 70 seconds to complete while using 12 to 32GB of memory. The average combined processing time for a fifth-order binary classification experiment was only 90 seconds or 12 seconds per processing core.
