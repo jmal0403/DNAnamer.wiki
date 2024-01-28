@@ -15,7 +15,7 @@ Date: January 18, 2024
 
 The discrete information source of DNA, nucleotide sequences, can be adequately represented as a stochastic process similar to Claude Shannon’s language model published in 1948, where nucleotides [A,C,G,T] are analogous to the letters of a word and nucleotide sequence N-grams are analogous to the words of a sentence. DNA N-grams are unique, iterative sequences of adjacent nucleotides. The total number of N-gram sequences in a set is equal to $4^N$, where N is the order or the number of consecutive nucleotide sequences. For example, the second-order DNA N-gram sequence set is:
 
-[AA,AC,AG,AT,CA,CC,CG,CT,GA,GC,GG,GT,TA,TC,TG,TT]. 
+[AA,AC,AG,AT,CA,CC,CG,CT,GA,GC,GG,GT,TA,TC,TG,TT]
 
 This methodology relies on two additional hypotheses. $H_2$ requires that DNA N-grams such as bi-, tri-, and tetra-nucleotide pairings do not occur randomly, and $H_3$ requires that these N-gram frequency patterns are conserved and identifiable. In fact, it has been well-demonstrated that di-, tri-, and poly-nucleotide repeats are not random and highly conserved. Given $H_2$ and $H_3$, DNA N-gram frequency patterns can be leveraged to construct a generalized stochastic model which can be used to efficiently solve a variety of supervised classification and data reduction problems relevant to genomics and genetics. 
 
